@@ -1,0 +1,16 @@
+Algorithme ex1
+Variables
+  n, s, m : reel
+  i : Entier
+Début
+	s  ← 0
+	m  ← 0
+	pour i de 1 a 3 pas 1 faire
+		Écrire("donner la valeur : ", i)
+		lire(n)
+		s <- s + n
+	fin pour
+	m <- s/3
+	ecrire("la somme est : ", s)
+	ecrire("la moyenne est : ", m)
+Fin
