@@ -1,0 +1,68 @@
+Algorithme ex2
+Variables
+	Sj, n,Cr, m : reel
+  Ct, Tv : Entier
+
+fonction SaisirJours() : Entier
+var j : entier
+Début
+	repeter
+		ecrire("donner le nombre des jours de location")
+		lire(j)
+	jusqua (j>0) 
+ecrire("j : ", j)
+	retourner j
+Finfonction
+
+fonction CalculerTarif(typeVehicule:entier):entier
+var tarifjournaliere : entier
+debut
+selon typevehicule faire
+	cas 1 : tarifjournaliere <- 200
+	cas 2 : tarifjournaliere <- 350
+	cas 3 : tarifjournaliere <- 600
+finselon
+ecrire("tarifjournaliere : ", tarifjournaliere)
+retourner tarifjournaliere
+finfonction
+
+fonction CalculerPrix(tarif : reel, jours : entier):reel
+var prixtotal : reel
+debut
+	prixtotal <- tarif * jours
+retourner prixtotal
+finfonction
+
+fonction CalculerReduction(prix:reel, jours:entier):reel
+debut
+	si(jours >= 7) alors
+		retourner (prix * jours)*0.15
+	sinonsi(jours >= 3)alors
+		retourner (prix * jours)*0.05
+	sinon
+		retourner 0
+	finsi
+finfonction
+
+Procedure AfficherFacture(prix:reel, reduction:reel, montantFinal:reel)
+debut
+	ecrire("le prix est : ", prix)
+	si(reduction > 0) alors
+		ecrire("la remise est : ", reduction)
+	finsi
+	ecrire("le prix final a payer est : ", montantFinal)
+finprocedure
+
+Début
+  Sj <- SaisirJours()
+	repeter
+		ecrire("donner le type de vehicule")
+		ecrire("1:Economique|2:Confort|3:Luxe")
+		lire(Tv)
+	jusqua (Tv > 0 et Tv < 3)
+	n <- CalculerTarif(Tv)
+	Ct <- CalculerPrix(n, Sj)
+	Cr <- CalculerReduction(n, Sj)
+	m <- Ct - Cr
+	AfficherFacture(Ct, Cr, m)
+Fin
