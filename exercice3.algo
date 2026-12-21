@@ -1,0 +1,19 @@
+Algorithme etoile
+var i, n: entier
+var ch: chaine
+fonction etoile(n: entier):chaine
+debut
+si n = 0 alors
+retourner ""
+sinon
+retourner "*"+ etoile(n-1)
+finsi
+fin
+Début
+ecrire("enter un nbr ")
+lire(n)
+pour i de 1 à n pas 1 faire
+ch   ←  etoile(i)
+ecrire(ch)
+finpour
+Fin
